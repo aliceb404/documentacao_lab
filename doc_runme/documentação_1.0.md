@@ -616,7 +616,7 @@ sudo apt update && sudo apt install -y mysql-server
 ```sh {"interactive":"true","name":"mysql-test"}
 sudo mysql -e "
 CREATE DATABASE teste_lab;
-USE teste_lab;
+USE teste_lab;> - **Anexar print aqui** (saída do teste do Docker Rootless).
 CREATE TABLE alunos (id INT PRIMARY KEY AUTO_INCREMENT, nome VARCHAR(100));
 INSERT INTO alunos (nome) VALUES ('Aluno Teste');
 SELECT * FROM alunos;
@@ -794,6 +794,34 @@ docker info 2>/dev/null | grep -q "rootless" && docker run --rm alpine true 2>/d
 
 ```
 
+```sh {"name":"test-dockers"}
+docker version --format 'Engine: {{.Server.Version}} | Containerd: {{range .Server.Components}}{{if eq .Name "containerd"}}{{.Version}}{{end}}{{end}}' && docker buildx version && docker compose version && docker run --rm hello-world | grep -i "Hello from Docker!"
+```
+
+```sh {"name":"test-docker-compose"}
+mkdir -p /tmp/teste-compose && printf "services:\n  app:\n    image: alpine\n    command: echo 'Compose OK'\n" > /tmp/teste-compose/compose.yaml && docker compose -f /tmp/teste-compose/compose.yaml up --abort-on-container-exit && docker compose -f /tmp/teste-compose/compose.yaml down && rm -rf /tmp/teste-compose
+```
+
+```sh {"name":"test-docker-build"}
+printf "FROM scratch\nCMD [\"echo\"]\n" | docker buildx build --load -t teste-buildx:ok - && docker rmi teste-buildx:ok
+```
+
+```sh {"name":"test-docker-rootless"}
+docker info | grep -E "Security Options|Docker Root Dir" && docker run --rm alpine id
+```
+
+> - Verificação de todos os Docker via terminal.
+> - ![Verificação dos Docker](prints/print_dockers.png)
+
+> - Execução Docker Compose via terminal.
+> - ![Execução Docker Compose](prints/print_dockercompose.png)
+
+> - Execução Docker Build via terminal.
+> - ![Execução Docker Build](prints/print_dockeruild.png)
+
+> - Execução Docker Rootless via terminal.
+> - ![Execução Docker Rootless](prints/print_dockerrootless.png)
+
 > - **Anexar print aqui** (saída do teste do Docker Rootless).
 
 ---
@@ -815,7 +843,7 @@ dpkg -l | grep -i packettracer
 
 ```sh {"excludeFromRunAll":"true","name":"packettracer-test"}
 
-
+dpkg -l | grep -i packettracer; which packettracer; packettracer &
 
 ```
 
@@ -1049,3 +1077,7 @@ eclipse &
 - **Versão Atual:**
 
 Este programa foi instalado via `snap` com `--classic`
+
+```sh
+intellij-idea-community &
+```
