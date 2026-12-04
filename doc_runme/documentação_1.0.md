@@ -807,6 +807,9 @@ printf "FROM scratch\nCMD [\"echo\"]\n" | docker buildx build --load -t teste-bu
 ```
 
 ```sh {"name":"test-docker-rootless"}
+docker run --rm alpine echo "Hello World from Docker Rootless" && docker info --format 'Ativo: Docker {{.ServerVersion}} | Modo: {{.SecurityOptions}} | Dir: {{.DockerRootDir}}'
+Hello World from Docker Rootless
+
 docker info | grep -E "Security Options|Docker Root Dir" && docker run --rm alpine id
 ```
 
@@ -817,12 +820,10 @@ docker info | grep -E "Security Options|Docker Root Dir" && docker run --rm alpi
 > - ![Execução Docker Compose](prints/print_dockercompose.png)
 
 > - Execução Docker Build via terminal.
-> - ![Execução Docker Build](prints/print_dockeruild.png)
+> - ![Execução Docker Build](prints/print_dockerbuild.png)
 
 > - Execução Docker Rootless via terminal.
 > - ![Execução Docker Rootless](prints/print_dockerrootless.png)
-
-> - **Anexar print aqui** (saída do teste do Docker Rootless).
 
 ---
 
@@ -847,30 +848,42 @@ dpkg -l | grep -i packettracer; which packettracer; packettracer &
 
 ```
 
-> - **Anexar print aqui** (verificação e teste do Cisco Packet Tracer).
+![Execução Docker Build](prints/print_ciscopackettracer_terminal.png)
+
+> - (verificação e teste do Cisco Packet Tracer).
+> - ![Teste Cisco packettracer](prints/print_ciscoteste.png)
+> - 
 
 ---
 
 ### Cisco Tracer Skills Assessment
 
 - **Status:**
-- **Versão Anterior:**
-- **Versão Atual:**
+- **Versão Anterior:** 9.0.1
+- **Versão Atual:** 9.0.1
 
 ```sh {"excludeFromRunAll":"true","name":"cisco-skills-test"}
-
+Teste: Packettracer no terminal
+Acessar options (logado)
 
 
 ```
 
-> - **Anexar print aqui** (verificação e teste do Cisco Tracer Skills Assessment).
+> - ![Teste cisco skills](prints/print_ciscoskills.png)
+
+Nessa seção, procure a opção Register
+Se a opção estiver disponível:
+
+- Verifique se aparece a opção de registro.
+- Caso solicite, faça o registro utilizando sua conta Cisco Networking Academy.
+- Se você tiver um arquivo de avaliação .pka, poderá abri-lo no Packet Tracer e verificar se a atividade carrega.
 
 ---
 
 ### Ferramentas de Terminal (OpenSSH Server, Net-Tools, VPNC)
 
 - **Status:** Instalado (`vpnc` instalado; `openssh-server` e `net-tools` já atualizados)
-- **Versão Anterior:**
+- **Versão Anterior:** 1:10.2p1-2ubuntu3.8
 - **Versão Atual:**
 
 Este conjunto de ferramentas foi instalado/atualizado via `apt`, com ativação do serviço SSH e conferência de rede com `net-tools`.
@@ -892,15 +905,22 @@ ifconfig -s && netstat -tuln | head -n 5
 
 ```
 
-```sh {"excludeFromRunAll":"true","name":"vpnc-test"}
+Para verificar se os serviços foram instalados, reproduza os comandos abaixo:
 
+> - dpkg -l | grep openssh-server
+> - ssh -V
+> - dpkg -l | grep net-tools
+> - ifconfig --verison
+> - dpkg -l | grep -i vpnc
+> - vpnc --version
+> - systemctl status ssh --no-pager
 
-
-```
-
-> - **Anexar print aqui** (serviço SSH ativo, `net-tools` e teste do `vpnc`).
+> - ![Teste de ferramentas](prints/print_ferramentas.png).
 
 ---
+
+Comandos para verificar versões e se o ssh está ativo.
+![Teste de ferramentas](prints/print_testesferramentas.png).
 
 ## 9. Controle de Versão
 
@@ -936,7 +956,7 @@ WORKDIR=$(mktemp -d) && cd "$WORKDIR" \
 
 ```
 
-> - **Anexar print aqui** (versão do Git e saída do commit de teste).
+> - ![Teste git](prints/print_gitteste.png).
 
 ---
 
@@ -967,12 +987,13 @@ Após abrir o aplicativo com o comando abaixo, você verá a tela inicial do Git
 
 ```sh {"excludeFromRunAll":"true","name":"github-desktop-test"}
 github-desktop &
-
 ```
 
-> - **Anexar print aqui** (GitHub Desktop aberto e validado).
+> - ![Teste github](prints/print_github_terminal.png)
 
 ---
+
+![Teste github aberto](prints/print_github_open.png)
 
 ## 10. Ferramentas Extras (utilizadas por alunos)
 
@@ -1001,7 +1022,7 @@ Rscript -e "print(.libPaths())"
 
 ```
 
-> - **Anexar print aqui** (saída do `Rscript` e versão do R).
+> - ![Teste R](prints/print_R.png)
 
 ---
 
@@ -1032,10 +1053,11 @@ Após abrir o RStudio, você verá os painéis de console, ambiente e gráficos;
 
 ```sh {"excludeFromRunAll":"true","name":"rstudio-test"}
 rstudio &
-
 ```
 
-> - **Anexar print aqui** (RStudio aberto com o gráfico `plot(1:10, main="Teste Lab")`).
+![Teste Rstudio terminal](prints/print_rstudio_terminal.png)
+
+> - ![Teste Rstudio open](prints/print_rstudio_open.png)
 
 ---
 
@@ -1063,10 +1085,11 @@ Após essa tela de seleção de *Workspace* do Eclipse, você verá a escolha da
 
 ```sh {"excludeFromRunAll":"true","name":"eclipse-test"}
 eclipse &
-
 ```
 
-> - **Anexar print aqui** (Eclipse aberto e validado).
+![Teste eclipse](prints/print_eclipse_terminal.png)
+
+> - ![Teste eclipse open](prints/print_eclipse_open.png)
 
 ---
 
@@ -1081,3 +1104,7 @@ Este programa foi instalado via `snap` com `--classic`
 ```sh
 intellij-idea-community &
 ```
+
+> - ![Teste Intellij open](prints/print_intellij_open.png)
+
+> - ![Teste Intellij open](prints/print_intellij_terminal.png)
